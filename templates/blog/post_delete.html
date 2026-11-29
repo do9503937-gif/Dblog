@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete post | DBLOG{% endblock %}
+
+{% block content %}
+<main class="mx-auto max-w-[560px] px-6 py-16 lg:px-10">
+  <section class="border border-[#E7D9CB] bg-[#FFF9F3]">
+    <div class="h-1.5 bg-[#C4103A]"></div>
+
+    <form method="post" class="px-[22px] py-6"
+          x-data="{ busy: false }" @submit="busy = true" @htmx:after-request="busy = false">
+      {% csrf_token %}
+
+      <h1 class="font-['Playfair_Display',serif] text-3xl font-bold leading-tight text-[#0E4B4B]">Delete this post?</h1>
+      <p class="mt-3 text-sm leading-relaxed text-[#55595D]">
+        {% if object %}“{{ object.title }}” will be permanently removed.{% else %}This post will be permanently removed.{% endif %}
+        This can’t be undone.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <button type="submit" :disabled="busy" :class="busy && 'cursor-wait opacity-70'"
+                class="rounded-sm bg-[#C4103A] px-[22px] py-[11px] text-sm font-semibold text-white"
+                x-text="busy ? 'Deleting…' : 'Yes, delete'">Yes, delete</button>
+        {% if object %}
+        <a href="{% url 'blog:post_detail' object.pk %}"
+           class="inline-block rounded-sm border border-[#0E4B4B] px-[22px] py-[11px] text-sm font-semibold text-[#0E4B4B] transition-colors hover:bg-[#0E4B4B] hover:text-white">Cancel</a>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

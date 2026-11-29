@@ -1,0 +1,160 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<main class="mx-auto max-w-[680px] px-6 py-12 lg:px-10">
+
+  <!-- ============ HEADING ============ -->
+  <a href="{% url 'account:profile' user.profile.pk %}" class="text-sm font-semibold text-[#0E4B4B] transition-colors hover:text-[#C4103A]">← Back to profile</a>
+  <h1 class="mt-2 break-words font-['Playfair_Display',serif] text-3xl font-bold leading-[1.1] text-[#0E4B4B] sm:text-4xl">Edit profile</h1>
+  <p class="mb-6 mt-1.5 text-[15px] text-[#55595D]">Update how you appear to other readers.</p>
+
+  <form method="post" enctype="multipart/form-data" novalidate
+        x-data="{ loading: false, preview: null, fileName: '', fileError: '', remove: false, count: 0,
+                  pick(e) {
+                    const f = e.target.files[0];
+                    this.fileError = '';
+                    if (f && f.size > 2 * 1024 * 1024) { this.fileError = 'That image is over 2 MB. Please choose a smaller one.'; e.target.value = ''; this.fileName = ''; this.preview = null; return; }
+                    this.fileName = f ? f.name : '';
+                    this.preview = f ? URL.createObjectURL(f) : null;
+                    if (f) this.remove = false;
+                  } }"
+        @submit="loading = true"
+        @htmx:after-request="loading = false">
+    {% csrf_token %}
+
+    <!-- Form-level errors -->
+    {% if user_form.non_field_errors or profile_form.non_field_errors %}
+    <div class="mb-4 border border-l-4 border-[#E7D9CB] border-l-[#C4103A] bg-[#FFF9F3] px-[22px] py-4 text-sm text-[#C4103A]">
+      {% for error in user_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      {% for error in profile_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ============ PROFILE PHOTO ============ -->
+    <section class="mb-6 border border-[#E7D9CB] bg-[#FFF9F3]">
+      <div class="h-1.5 bg-[#0E4B4B]"></div>
+      <div class="px-[22px] py-5">
+        <h2 class="mb-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[#C4103A]">Profile photo</h2>
+
+        <div class="flex flex-wrap items-center gap-4">
+
+          <!-- New photo preview (Alpine) -->
+          <img x-show="preview" x-cloak :src="preview" alt="New photo preview" class="h-[72px] w-[72px] shrink-0 rounded-full object-cover ring-2 ring-[#0E4B4B]" />
+
+          <!-- Current photo (dimmed when "Remove photo" is ticked), or the first initial when there is none -->
+          {% if user.profile.image %}
+          <img x-show="!preview" :class="remove && 'opacity-30 grayscale'" src="{{ user.profile.image.url }}" alt="Profile photo" class="h-[72px] w-[72px] shrink-0 rounded-full object-cover transition-all" />
+          {% else %}
+          <div x-show="!preview" class="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-[#F6E6D8] font-['Playfair_Display',serif] text-[30px] font-bold text-[#C4103A]">{{ user.last_name|slice:':1'|upper }}</div>
+          {% endif %}
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <label for="id_image" class="inline-block cursor-pointer rounded-sm border border-[#0E4B4B] px-4 py-2 text-sm font-semibold text-[#0E4B4B] transition-colors hover:bg-[#0E4B4B] hover:text-white">Upload new photo</label>
+              <input type="file" name="image" id="id_image" accept="image/png,image/jpeg" @change="pick($event)" class="sr-only" />
+
+              {% if user.profile.image %}
+              <!-- Handle "remove_image" in your view: if it is on, clear the image -->
+              <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#C4103A]">
+                <input type="checkbox" name="remove_image" x-model="remove" class="h-4 w-4 accent-[#C4103A]" />
+                Remove photo
+              </label>
+              {% endif %}
+            </div>
+            <p class="mt-2 break-words text-xs text-[#55595D]" x-text="fileName || 'JPG or PNG, up to 2 MB.'">JPG or PNG, up to 2 MB.</p>
+            <p x-show="fileError" x-cloak x-text="fileError" role="alert" class="mt-1.5 text-xs text-[#C4103A]"></p>
+            {% for error in profile_form.image.errors %}
+            <p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <section class="border border-[#E7D9CB] bg-[#FFF9F3]">
+      <div class="px-[22px] py-5">
+        <h2 class="mb-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[#C4103A]">Details</h2>
+
+        <div class="flex flex-col gap-4">
+
+          <!-- Names -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="id_last_name" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Last name</label>
+              <input type="text" name="last_name" id="id_last_name" value="{{ user_form.last_name.value|default_if_none:'' }}" class="w-full rounded-sm border {% if user_form.last_name.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm text-[#292524] outline-none focus:border-[#0E4B4B]" />
+              {% for error in user_form.last_name.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="min-w-0">
+              <label for="id_first_name" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">First name</label>
+              <input type="text" name="first_name" id="id_first_name" value="{{ user_form.first_name.value|default_if_none:'' }}" class="w-full rounded-sm border {% if user_form.first_name.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm text-[#292524] outline-none focus:border-[#0E4B4B]" />
+              {% for error in user_form.first_name.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="min-w-0">
+            <label for="id_username" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Username</label>
+            <input type="text" name="username" id="id_username" value="{{ user_form.username.value|default_if_none:'' }}" class="w-full rounded-sm border {% if user_form.username.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm text-[#292524] outline-none focus:border-[#0E4B4B]" />
+            {% for error in user_form.username.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+          </div>
+
+          <!-- Email -->
+          <div class="min-w-0">
+            <label for="id_email" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Email</label>
+            <input type="email" name="email" id="id_email" value="{{ user_form.email.value|default_if_none:'' }}" class="w-full rounded-sm border {% if user_form.email.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm text-[#292524] outline-none focus:border-[#0E4B4B]" />
+            <p class="mt-1.5 text-xs text-[#55595D]">Only you can see your email.</p>
+            {% for error in user_form.email.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+          </div>
+
+          <!-- Writes about -->
+          <div class="min-w-0">
+            <label for="{{ profile_form.about.id_for_label }}" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Writes about</label>
+            <select
+                name="{{ profile_form.about.html_name }}"
+                id="{{ profile_form.about.id_for_label }}"
+                class="w-full rounded-sm border {% if profile_form.about.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm"
+            >
+                <option value="">Select a topic</option>
+
+                {% for category in profile_form.about.field.queryset %}
+                    <option
+                        value="{{ category.pk }}"
+                        {% if category.pk|stringformat:'s' == profile_form.about.value|stringformat:'s' %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+            {% for error in profile_form.about.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+          </div>
+
+          <!-- Bio -->
+          <div class="min-w-0">
+            <label for="id_bio" class="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Bio</label>
+            <textarea name="{{ profile_form.bio.html_name }}"
+                      id="{{ profile_form.bio.id_for_label }}" 
+                      rows="4" 
+                      maxlength="160"
+                      x-init="count = $el.value.length"
+                      @input="count = $event.target.value.length"
+                      class="w-full resize-y rounded-sm border {% if profile_form.bio.errors %}border-[#C4103A]{% else %}border-[#E7D9CB]{% endif %} bg-white px-3 py-2.5 text-sm leading-6 text-[#292524] outline-none focus:border-[#0E4B4B]">{{ profile_form.bio.value|default_if_none:'' }}</textarea>
+            <p class="mt-1.5 text-right text-xs text-[#55595D]"><span x-text="count">0</span> / 160</p>
+            {% for error in profile_form.bio.errors %}<p class="mt-1.5 text-xs text-[#C4103A]">{{ error }}</p>{% endfor %}
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap gap-2.5 border-t border-[#EADFD3] px-[22px] py-4">
+        <button type="submit" :disabled="loading" :class="loading && 'cursor-wait opacity-70'" class="rounded-sm bg-[#0E4B4B] px-[22px] py-[11px] text-sm font-semibold text-white" x-text="loading ? 'Saving…' : 'Save changes'">Save changes</button>
+        <a href="{% url 'account:profile' user.profile.pk %}" class="inline-block rounded-sm border border-[#0E4B4B] px-[22px] py-[11px] text-sm font-semibold text-[#0E4B4B] transition-colors hover:bg-[#0E4B4B] hover:text-white">Cancel</a>
+      </div>
+    </section>
+
+  </form>
+</main>
+{% endblock %}

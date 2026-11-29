@@ -1,0 +1,8 @@
+{% if post_list %}
+    {% for post in post_list %}
+        <h1>{{post.title}}</h1>
+        <p>{{post.description}}</p>
+    {% endfor %}
+{% else %}
+    <h1>No Post Yet</h1>
+{% endif %}

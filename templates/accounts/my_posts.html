@@ -1,0 +1,102 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<main class="mx-auto max-w-[1080px] px-6 py-12 lg:px-10">
+
+  <!-- ============ HEADER ============ -->
+  <div class="flex flex-col items-start gap-4 border-b border-[#CFDAD3] pb-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="min-w-0">
+      <h1 class="break-words font-['Playfair_Display',serif] text-3xl font-bold leading-[1.1] text-[#0E4B4B] sm:text-[32px]">My posts</h1>
+      {% include 'accounts/_post_total.html' %}
+    </div>
+    <div class="min-w-0 flex flex-col gap-4">
+      <a href="{% url 'account:profile' user.profile.pk %}" class="text-sm font-semibold text-[#0E4B4B] transition-colors hover:text-[#C4103A]">← Back to profile</a>
+      <a href="{% url 'blog:create' %}" class="inline-block shrink-0 rounded-sm bg-[#0E4B4B] px-5 py-[11px] text-sm font-semibold text-white">Write a new post</a>
+    </div>
+  </div>
+
+  <!-- ============ POSTS LIST ============ -->
+  <div class="mt-6 flex flex-col gap-4">
+    {% for post in user_post %}
+
+    <article class="flex flex-col gap-4 border border-[#E7DED2] bg-[#FFF9F3] p-4 sm:flex-row sm:items-start card-enter">
+
+      <!-- Image -->
+      <div class="h-40 w-full shrink-0 overflow-hidden bg-[#F0E6D8] sm:h-[92px] sm:w-[120px]">
+        {% if post.image %}
+          <img
+            src="{{ post.image.url }}"
+            alt="{{ post.title }}"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          >
+        {% else %}
+          <div class="flex h-full items-center justify-center text-xs text-[#78716C]">
+            No image
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Content -->
+      <div class="min-w-0 flex-1">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#E11D48]">
+          {{ post.category.name|default:"Uncategorized" }}
+        </p>
+
+        <h2 class="mt-1.5 break-words font-['Playfair_Display',serif] text-xl font-bold leading-tight text-[#134E4A]">
+          {{ post.title }}
+        </h2>
+
+        <p class="mt-1.5 break-words text-[13px] leading-[1.55] text-[#78716C]">
+          {{ post.description|truncatewords:20 }}
+        </p>
+
+        <!-- Change created_at to your date field name, or delete this line -->
+        <p class="mt-2 text-xs text-[#55595D]">Posted {{ post.created_at|date:'d M Y' }}</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 sm:flex-col sm:items-start sm:gap-2">
+        <a href="{% url 'blog:post_detail' post.pk %}" class="text-[13px] font-bold text-[#134E4A] transition-colors hover:text-[#E11D48]">Read →</a>
+
+        <a href="{% url 'blog:edit_post' post.pk %}" class="inline-block rounded-sm border border-[#0E4B4B] px-4 py-1.5 text-[13px] font-semibold text-[#0E4B4B] transition-colors hover:bg-[#0E4B4B] hover:text-white">Edit</a>
+
+        <!-- Delete: two-step confirm (Alpine), then HTMX POSTs and fades the card out.
+             Works without JavaScript too: the <form> falls back to a normal POST. -->
+        <div x-data="{ confirming: false }" @keydown.escape.window="confirming = false">
+          <button x-show="!confirming" type="button" @click="confirming = true"
+                  class="text-[13px] font-semibold text-[#C4103A]">Delete</button>
+
+          <form x-show="confirming" x-cloak
+                x-transition:enter="transition ease-out duration-150"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                method="post" action="{% url 'blog:delete_post' post.pk %}"
+                hx-post="{% url 'blog:delete_post' post.pk %}"
+                hx-target="closest article" hx-swap="outerHTML swap:300ms"
+                hx-disabled-elt="find button"
+                class="flex items-center gap-3 text-[13px]">
+            {% csrf_token %}
+            <span class="text-[#55595D]">Delete?</span>
+            <button type="submit" class="font-bold text-[#C4103A] disabled:opacity-50">Yes</button>
+            <button type="button" @click="confirming = false" class="font-semibold text-[#55595D]">No</button>
+          </form>
+        </div>
+      </div>
+
+    </article>
+
+    {% empty %}
+
+    <!-- Empty state -->
+    <div class="border border-dashed border-[#CFDAD3] bg-[#FFF9F3] px-6 py-10 text-center">
+      <h2 class="font-['Playfair_Display',serif] text-xl font-bold text-[#0E4B4B]">Nothing here yet</h2>
+      <p class="mb-4 mt-1.5 text-[13px] text-[#55595D]">You haven't written a post yet.</p>
+      <a href="{% url 'blog:create' %}" class="inline-block rounded-sm bg-[#0E4B4B] px-5 py-2.5 text-sm font-semibold text-white">Write your first post</a>
+    </div>
+
+    {% endfor %}
+  </div>
+
+</main>
+{% endblock %}

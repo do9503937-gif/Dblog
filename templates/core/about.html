@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="mx-auto max-w-6xl px-6 text-[#4A4F55] lg:px-10">
+
+    <!-- ABOUT / HERO -->
+    <section class="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
+      <div>
+        <div class="mb-6 flex items-center gap-3">
+          <span class="h-0.5 w-8 bg-[#D2123F]"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2123F]">About DBLOG</span>
+        </div>
+
+        <h1 class="font-['Playfair_Display',serif] text-4xl font-bold leading-[1.12] text-[#0E4B4B] sm:text-5xl lg:text-[52px]">
+          A space for ideas, stories, and perspectives.
+        </h1>
+
+        <p class="mt-6 max-w-md text-base leading-relaxed">
+          DBLOG is a modern blogging platform built for curious minds, thoughtful writers, and everyday storytellers. We believe in the power of words — to inform, to inspire, and to bring people together.
+        </p>
+      </div>
+
+      <!-- Quote card -->
+      <div class="rounded-sm bg-[#F5E8DB] px-8 py-12 sm:px-12 sm:py-14">
+        <div class="border-l-[3px] border-[#D2123F] pl-6">
+          <blockquote class="font-['Playfair_Display',serif] text-3xl font-bold italic leading-snug text-[#0E4B4B]">
+            “Great stories don’t just happen. They’re written.”
+          </blockquote>
+          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D2123F]">DBLOG</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-[#E7D9CB]" />
+
+    <!-- MISSION -->
+    <section class="grid gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-16">
+      <div>
+        <div class="mb-5 flex items-center gap-3">
+          <span class="h-0.5 w-8 bg-[#D2123F]"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2123F]">Our Mission</span>
+        </div>
+
+        <h2 class="font-['Playfair_Display',serif] text-3xl font-bold leading-tight text-[#0E4B4B] sm:text-4xl">
+          To give writers a platform and readers meaningful content.
+        </h2>
+
+        <p class="mt-6 max-w-md text-base leading-relaxed">
+          We’re here to make blogging simple, inspiring, and accessible. Whether you’re sharing personal reflections, professional insights, or creative ideas, DBLOG is your home.
+        </p>
+      </div>
+
+      <ul class="space-y-8 lg:pt-2">
+        <!-- Empower Writers -->
+        <li class="flex items-start gap-5">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F6E6D8] text-[#D2123F]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+              <line x1="16" y1="8" x2="2" y2="22" />
+              <line x1="17.5" y1="15" x2="9" y2="15" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-semibold text-[#0E4B4B]">Empower Writers</h3>
+            <p class="mt-1 max-w-xs text-sm leading-relaxed">We provide a clean, simple platform for you to share your voice.</p>
+          </div>
+        </li>
+
+        <!-- Engage Readers -->
+        <li class="flex items-start gap-5">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F6E6D8] text-[#D2123F]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-semibold text-[#0E4B4B]">Engage Readers</h3>
+            <p class="mt-1 max-w-xs text-sm leading-relaxed">We connect you with a community that values quality content.</p>
+          </div>
+        </li>
+
+        <!-- Build a Better Web -->
+        <li class="flex items-start gap-5">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F6E6D8] text-[#D2123F]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-semibold text-[#0E4B4B]">Build a Better Web</h3>
+            <p class="mt-1 max-w-xs text-sm leading-relaxed">We believe in a more thoughtful, curious, and informed internet.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- VALUES -->
+    <section class="mb-14 rounded-sm bg-[#F5E8DB] px-8 py-12 sm:px-12 lg:mb-16">
+      <div class="grid gap-10 md:grid-cols-[1fr_auto_1.4fr] md:items-center md:gap-0">
+
+        <div class="md:pr-12">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-0.5 w-8 bg-[#D2123F]"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2123F]">Our Values</span>
+          </div>
+          <h2 class="font-['Playfair_Display',serif] text-4xl font-bold leading-tight text-[#0E4B4B]">
+            What we<br class="hidden md:block" /> stand for.
+          </h2>
+        </div>
+
+        <!-- Vertical divider -->
+        <div class="hidden h-28 w-px bg-[#E7D9CB] md:block"></div>
+
+        <ul class="space-y-5 md:pl-12">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-semibold text-[#0E4B4B]">Quality</h3>
+              <p class="text-sm leading-relaxed">We value well-written, thoughtful content.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-semibold text-[#0E4B4B]">Authenticity</h3>
+              <p class="text-sm leading-relaxed">Real voices. Genuine perspectives.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-semibold text-[#0E4B4B]">Community</h3>
+              <p class="text-sm leading-relaxed">A welcoming space for all writers and readers.</p>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+  </main>
+{% endblock %}

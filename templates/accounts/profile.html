@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="mx-auto max-w-[1080px] px-6 py-12 lg:px-10">
+
+  <!-- ============ PROFILE HEADER ============ -->
+  <section class="border border-[#E7D9CB] bg-[#FFF9F3]">
+
+    <!-- Green band -->
+    <div class="relative h-20 bg-[#0E4B4B] sm:h-24">
+      <!-- OWNER ONLY: edit profile button -->
+      {% if user.is_authenticated and user == profile.user %}
+      <a href="{% url 'account:edit_profile' %}" class="absolute bottom-3 right-4 inline-block rounded-sm border border-[#FFF9F3] px-4 py-2 text-sm font-semibold text-[#FFF9F3] transition-colors hover:bg-[#FFF9F3] hover:text-[#0E4B4B] sm:right-6">Edit profile</a>
+      {% endif %}
+    </div>
+
+    <div class="px-6 sm:px-9">
+
+      <!-- Profile photo -->
+      <div class="relative -mt-12 h-24 w-24 shrink-0 sm:-mt-16 sm:h-32 sm:w-32">
+        {% if user.profile.image %}
+        <!-- When the user has a photo, use this instead of the div above: -->
+        <img src="{{profile.image.url}}" alt="Profile photo" class="h-full w-full rounded-full border-[5px] border-[#FFF9F3] object-cover" />
+       
+        {% else %}
+        <!-- Fallback when the user has no photo: their first initial -->
+        <div class="flex h-full w-full items-center justify-center rounded-full border-[5px] border-[#FFF9F3] bg-[#F6E6D8] font-['Playfair_Display',serif] text-[40px] font-bold text-[#C4103A] sm:text-[52px]">{{profile.user.last_name|slice:':1'|upper}}</div>
+
+        {% endif %}
+
+        <!-- OWNER ONLY: change photo button -->
+        {% if user.is_authenticated and user == profile.user %}
+        <a href="{% url 'account:edit_profile' %}" aria-label="Change profile photo" class="absolute bottom-1.5 right-0.5 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-[#FFF9F3] bg-[#0E4B4B] text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Name + username -->
+      <div class="mt-4 min-w-0">
+        <h1 class="break-words font-['Playfair_Display',serif] text-3xl font-bold leading-[1.1] text-[#0E4B4B] sm:text-4xl lg:text-[38px]">{{profile.user.last_name}} {{profile.user.first_name}}</h1>
+        <p class="mt-1.5 break-words text-[15px] text-[#55595D]">@{{profile.user.username}}</p>
+      </div>
+
+      <!-- Bio -->
+      <p class="mb-7 mt-4 max-w-[640px] break-words text-[15px] leading-[1.75] text-[#3B3F42]">
+        {{profile.bio}}
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 divide-x divide-[#EADFD3] border-t border-[#EADFD3]">
+      <div class="min-w-0 px-3 py-4 sm:px-6">
+        <div class="break-words font-['Playfair_Display',serif] text-lg font-bold text-[#0E4B4B] sm:text-2xl">{{total}}</div>
+        <div class="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#55595D] sm:text-[11px] sm:tracking-[0.12em]">Posts</div>
+      </div>
+      <div class="min-w-0 px-3 py-4 sm:px-6">
+        <div class="break-words font-['Playfair_Display',serif] text-lg font-bold text-[#0E4B4B] sm:text-2xl">{{profile.user.date_joined|date:'M Y'}}</div>
+        <div class="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#55595D] sm:text-[11px] sm:tracking-[0.12em]">Member since</div>
+      </div>
+      <div class="min-w-0 px-3 py-4 sm:px-6">
+        <div class="break-words font-['Playfair_Display',serif] text-lg font-bold text-[#0E4B4B] sm:text-2xl">{{profile.about.name}}</div>
+        <div class="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#55595D] sm:text-[11px] sm:tracking-[0.12em]">Writes about</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
+
+    <!-- SIDEBAR -->
+    <aside class="flex min-w-0 flex-col gap-6">
+
+      <!-- Details -->
+      <section class="border border-[#E7D9CB] bg-[#FFF9F3] px-[22px] py-5">
+        <h2 class="mb-2.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#C4103A]">Details</h2>
+
+        <div class="flex flex-col gap-0.5 border-t border-[#EADFD3] py-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Username</span>
+          <span class="break-words text-sm text-[#292524]">@{{profile.user.username}}</span>
+        </div>
+        <!-- Consider showing the email to the owner only -->
+        <div class="flex flex-col gap-0.5 border-t border-[#EADFD3] py-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Email</span>
+          <span class="break-words text-sm text-[#292524]">{{profile.user.email}}</span>
+        </div>
+        <div class="flex flex-col gap-0.5 border-t border-[#EADFD3] py-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#55595D]">Joined</span>
+          <span class="text-sm text-[#292524]">{{profile.user.date_joined|date:'d M Y'}}</span>
+        </div>
+      </section>
+
+      <!-- OWNER ONLY: account card -->
+       {% if user.is_authenticated and user == profile.user %}
+      <section class="border border-l-4 border-[#E7D9CB] border-l-[#0E4B4B] bg-[#FFF9F3] px-[22px] py-5">
+        <h2 class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Your account</h2>
+        <p class="mb-3.5 mt-1 text-[13px] text-[#55595D]">Only you can see this.</p>
+        <div class="flex flex-col gap-2.5">
+          <a href="{% url 'blog:create' %}" class="block rounded-sm bg-[#0E4B4B] px-4 py-[11px] text-center text-sm font-semibold text-white">Write a new post</a>
+          <a href="#" class="block rounded-sm border border-[#0E4B4B] px-4 py-[11px] text-center text-sm font-semibold text-[#0E4B4B]">Change password</a>
+        </div>
+      </section>
+      {% endif %}
+    </aside>
+
+    <!-- POSTS -->
+    <section class="min-w-0">
+      <div class="flex flex-col items-start gap-2 border-b border-[#CFDAD3] pb-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2 class="min-w-0 break-words font-['Playfair_Display',serif] text-2xl font-bold text-[#0E4B4B] sm:text-[32px]">Posts by {{profile.user.last_name|title}} {{profile.user.first_name|title}}</h2>
+        <span class="shrink-0 pb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#55595D]">{{total}} stories</span>
+      </div>
+
+      <!-- Repeat one <article> per post -->
+      <div id="profile-posts" class="mt-6">
+        {% include 'accounts/_profile_posts.html' %}
+      </div>
+    </section>
+
+  </div>
+</main>
+{% endblock %}

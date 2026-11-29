@@ -1,0 +1,115 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+<main class="mx-auto max-w-5xl px-6 py-12 lg:px-10 lg:py-14">
+  <div class="grid gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
+
+    <!-- ============ LEFT PANEL ============ -->
+    <aside>
+      <div class="flex items-center gap-3">
+        <span class="h-0.5 w-8 bg-[#D2123F]"></span>
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C4103A]">Welcome back</span>
+      </div>
+
+      <h2 class="mt-3.5 font-['Playfair_Display',serif] text-4xl font-bold leading-[1.15] text-[#0E4B4B] lg:text-[40px]">
+        Good to see you again.
+      </h2>
+
+      <p class="mb-6 mt-3.5 text-sm leading-[1.7] text-[#55595D]">
+        Sign in to pick up where you left off, edit your stories, or start something new.
+      </p>
+
+      <hr class="border-[#0E4B4B]/50" />
+
+      <h3 class="mb-2 mt-[18px] text-xs font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">New here?</h3>
+      <p class="mb-4 text-sm leading-[1.7] text-[#55595D]">Create a free account and share your first story in minutes.</p>
+
+      <a href="{% url 'account:register' %}" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#0E4B4B]">
+        Create an account
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+      </a>
+    </aside>
+
+    <!-- ============ FORM CARD ============ -->
+    <section class="border border-[#E7D9CB] bg-[#FFF9F3] px-6 py-8 sm:px-9">
+      <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C4103A]">Member sign in</span>
+
+      <h1 class="mt-2 font-['Playfair_Display',serif] text-4xl font-bold leading-[1.1] text-[#0E4B4B] lg:text-[38px]">
+        Sign in to DBLOG
+      </h1>
+
+      <p class="mb-6 mt-2 text-sm text-[#55595D]">Enter your details to continue.</p>
+
+      {% if form.errors %}
+      <div role="alert" class="mb-5 border border-l-4 border-[#F0C4CD] border-l-[#C4103A] bg-[#FCEBEE] px-4 py-3.5 text-[13px] leading-relaxed text-[#8E0F2C]">
+        <strong>Incorrect username or password.</strong> Please check your details and try again.
+      </div>
+      {% endif %}
+
+      <form method="post" action="" class="flex flex-col gap-5" novalidate
+            x-data="{ show: false, loading: false }"
+            @submit="loading = true"
+            @htmx:after-request="loading = false">
+        {% csrf_token %}
+        <!-- Username -->
+        <div class="flex flex-col gap-2">
+          <label for="id_username" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Username</label>
+          <!-- On error, swap border-[#E1D3C5] for border-[#C4103A] -->
+          <input
+            type="text"
+            id="id_username"
+            name="username"
+            value="{{ form.username.value|default_if_none:'' }}"
+            placeholder="Your username"
+            autocomplete="username"
+            autofocus
+            class="w-full rounded-sm border {% if form.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-baseline justify-between">
+            <label for="id_password" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Password</label>
+            <a href="#" class="text-xs font-semibold text-[#0E4B4B]">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <input
+              :type="show ? 'text' : 'password'"
+              type="password"
+              id="id_password"
+              name="password"
+              placeholder="Your password"
+              autocomplete="current-password"
+              class="w-full rounded-sm border {% if form.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] py-3 pl-3.5 pr-11 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            <button type="button" @click="show = !show" :aria-label="show ? 'Hide password' : 'Show password'" :aria-pressed="show.toString()"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6F73] transition-colors hover:text-[#0E4B4B]">
+              <svg x-show="!show" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg x-show="show" x-cloak class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          :disabled="loading"
+          :class="loading && 'cursor-wait opacity-80'"
+          class="form-button mt-1.5 inline-flex min-h-[52px] w-full items-center justify-center gap-3 bg-[#0E4B4B] px-8 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-[#0B3B3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E4B4B]"
+        >
+          <span x-text="loading ? 'Signing in…' : 'Sign in'">Sign in</span>
+          <svg x-show="loading" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg x-show="!loading" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+        </button>
+
+        <p class="text-center text-sm text-[#55595D]">
+          Don’t have an account?
+          <a href="{% url 'account:register' %}" class="font-bold text-[#0E4B4B]">Create one</a>
+        </p>
+      </form>
+    </section>
+
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,355 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About — DBLOG{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-[#F8F1E5] px-4 py-4 text-[#174E49] sm:px-6">
+
+    <div class="mx-auto max-w-6xl border border-[#E8DECF] bg-[#FBF6EC] shadow-sm">
+
+        <!-- ============================== -->
+        <!-- HEADER                         -->
+        <!-- ============================== -->
+
+        <header class="flex flex-col items-center justify-between gap-4 border-b border-[#E8DECF] px-6 py-5 sm:flex-row sm:px-8">
+
+            <!-- Logo -->
+            <a href="/" class="font-['Playfair_Display'] text-2xl font-black tracking-tight text-[#174E49]">
+                DBLOG<span class="text-[#D62D60]">.</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#174E49] sm:gap-7">
+
+                <a href="/" class="transition-colors hover:text-[#D62D60]">
+                    Home
+                </a>
+
+                <a href="/about/" class="relative font-bold after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-[#D62D60]">
+                    About
+                </a>
+
+                <a href="/blog/" class="transition-colors hover:text-[#D62D60]">
+                    Blog
+                </a>
+
+                <a href="/" class="border border-[#174E49] px-4 py-2 transition-colors hover:bg-[#174E49] hover:text-white">
+                    Back to home
+                </a>
+
+            </nav>
+
+        </header>
+
+
+        <!-- ============================== -->
+        <!-- ABOUT INTRO                    -->
+        <!-- ============================== -->
+
+        <main class="px-6 sm:px-8">
+
+            <section class="grid grid-cols-1 items-center gap-10 border-b border-[#E8DECF] py-12 sm:py-14 lg:grid-cols-2 lg:gap-16">
+
+                <!-- Introduction -->
+                <div>
+
+                    <p class="mb-5 flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#B52D55]">
+
+                        <span class="h-0.5 w-8 bg-[#D62D60]"></span>
+
+                        About DBLOG
+
+                    </p>
+
+                    <h1 class="max-w-xl font-['Playfair_Display'] text-4xl font-bold leading-[1.08] tracking-tight text-[#174E49] sm:text-5xl">
+
+                        A space for ideas, stories, and perspectives.
+
+                    </h1>
+
+                    <p class="mt-6 max-w-lg text-sm leading-7 text-[#77766F] sm:text-base">
+
+                        DBLOG is a modern blogging platform built for curious minds, thoughtful writers, and everyday storytellers. We believe in the power of words — to inform, to inspire, and to bring people together.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Quote Card -->
+                <div class="flex min-h-52 items-center bg-[#F4EDE2] p-7 sm:min-h-64 sm:p-10">
+
+                    <div class="border-l-[3px] border-[#D62D60] py-2 pl-5 sm:pl-7">
+
+                        <blockquote class="font-['Playfair_Display'] text-2xl font-bold italic leading-snug text-[#174E49] sm:text-3xl">
+
+                            "Great stories don't just happen. They're written."
+
+                        </blockquote>
+
+                        <p class="mt-5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#D62D60]">
+
+                            DBLOG
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================== -->
+            <!-- OUR MISSION                    -->
+            <!-- ============================== -->
+
+            <section class="grid grid-cols-1 gap-10 border-b border-[#E8DECF] py-12 sm:py-14 lg:grid-cols-2 lg:gap-16">
+
+                <!-- Mission text -->
+                <div>
+
+                    <p class="mb-5 flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#B52D55]">
+
+                        <span class="h-0.5 w-8 bg-[#D62D60]"></span>
+
+                        Our mission
+
+                    </p>
+
+                    <h2 class="max-w-md font-['Playfair_Display'] text-3xl font-bold leading-tight text-[#174E49] sm:text-4xl">
+
+                        To give writers a platform and readers meaningful content.
+
+                    </h2>
+
+                    <p class="mt-5 max-w-lg text-sm leading-7 text-[#77766F]">
+
+                        We're here to make blogging simple, inspiring, and accessible. Whether you're sharing personal reflections, professional insights, or creative ideas, DBLOG is your home.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Mission features -->
+                <div class="flex flex-col justify-center gap-6">
+
+                    <!-- Feature 1 -->
+                    <div class="flex items-center gap-5">
+
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE2] text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m15.5 5.5 3 3M4 20l4.5-1 10.8-10.8a2.12 2.12 0 0 0-3-3L5.5 16 4 20Z"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Empower Writers
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                We provide a clean, simple platform for you to share your voice.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feature 2 -->
+                    <div class="flex items-center gap-5">
+
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE2] text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4 13v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Engage Readers
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                We connect you with a community that values quality content.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feature 3 -->
+                    <div class="flex items-center gap-5">
+
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE2] text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Build a Better Web
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                We believe in a more thoughtful, curious, and informed internet.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================== -->
+            <!-- OUR VALUES                     -->
+            <!-- ============================== -->
+
+            <section class="my-10 grid grid-cols-1 gap-8 bg-[#F7F0E6] p-6 sm:my-12 sm:grid-cols-2 sm:p-8 lg:gap-12">
+
+                <!-- Values heading -->
+                <div class="flex flex-col justify-center">
+
+                    <p class="mb-5 flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#B52D55]">
+
+                        <span class="h-0.5 w-8 bg-[#D62D60]"></span>
+
+                        Our values
+
+                    </p>
+
+                    <h2 class="max-w-xs font-['Playfair_Display'] text-3xl font-bold leading-tight text-[#174E49] sm:text-4xl">
+
+                        What we stand for.
+
+                    </h2>
+
+                </div>
+
+
+                <!-- Values list -->
+                <div class="flex flex-col justify-center gap-5 border-t border-[#E8DECF] pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+
+                    <!-- Value 1 -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="mt-0.5 text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Quality
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                We value well-written, thoughtful content.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Value 2 -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="mt-0.5 text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Authenticity
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                Real voices. Genuine perspectives.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Value 3 -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="mt-0.5 text-[#D62D60]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold text-[#174E49]">
+                                Community
+                            </h3>
+
+                            <p class="mt-1 text-xs leading-5 text-[#77766F]">
+                                A welcoming space for all writers and readers.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ============================== -->
+        <!-- FOOTER                         -->
+        <!-- ============================== -->
+
+        <footer class="flex flex-col items-center justify-between gap-3 border-t border-[#E8DECF] px-6 py-6 sm:flex-row sm:px-8">
+
+            <a href="/" class="font-['Playfair_Display'] text-xl font-black tracking-tight text-[#174E49]">
+                DBLOG<span class="text-[#D62D60]">.</span>
+            </a>
+
+            <p class="text-center text-[10px] text-[#77766F]">
+                A space for ideas, stories, and perspectives.
+            </p>
+
+        </footer>
+
+    </div>
+
+</div>
+
+{% endblock %}

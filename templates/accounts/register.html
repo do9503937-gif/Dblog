@@ -1,0 +1,228 @@
+{% extends 'base2.html' %}
+
+{% block content %}
+
+<main class="page-enter mx-auto max-w-5xl px-6 py-12 lg:px-10 lg:py-14">
+  <div class="grid gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
+
+    <!-- ============ LEFT PANEL ============ -->
+    <aside>
+      <div class="flex items-center gap-3">
+        <span class="h-0.5 w-8 bg-[#D2123F]"></span>
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C4103A]">Join DBLOG</span>
+      </div>
+
+      <h2 class="mt-3.5 font-['Playfair_Display',serif] text-4xl font-bold leading-[1.15] text-[#0E4B4B] lg:text-[40px]">
+        Your story starts with an account.
+      </h2>
+
+      <p class="mb-6 mt-3.5 text-sm leading-[1.7] text-[#55595D]">
+        Create a free account to write posts, share your ideas, and join a community of curious readers and writers.
+      </p>
+
+      <hr class="border-[#0E4B4B]/50" />
+
+      <h3 class="mb-3.5 mt-[18px] text-xs font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">What you get</h3>
+
+      <ul class="flex flex-col gap-3">
+        <li class="flex items-start gap-3 text-sm leading-normal text-[#3B3F42]">
+          <span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          </span>
+          Write and publish your own posts
+        </li>
+        <li class="flex items-start gap-3 text-sm leading-normal text-[#3B3F42]">
+          <span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          </span>
+          Edit your stories any time
+        </li>
+        <li class="flex items-start gap-3 text-sm leading-normal text-[#3B3F42]">
+          <span class="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D2123F] text-white">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          </span>
+          Be part of a welcoming community
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ============ FORM CARD ============ -->
+    <section class="form-enter border border-[#E7D9CB] bg-[#FFF9F3] px-6 py-8 sm:px-9">
+      <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C4103A]">New member</span>
+
+      <h1 class="form-heading mt-2 font-['Playfair_Display',serif] text-4xl font-bold leading-[1.1] text-[#0E4B4B] lg:text-[38px]">
+        Create your account
+      </h1>
+
+      <p class="form-heading mb-6 mt-2 text-sm text-[#55595D]">Join DBLOG in under a minute.</p>
+      {% if form.errors %}
+      <!-- ERROR SUMMARY: shown only when the form has errors. Remove "hidden" when you wire it up -->
+      <div role="alert" class="mb-5  border border-l-4 border-[#F0C4CD] border-l-[#C4103A] bg-[#FCEBEE] px-4 py-3.5 text-[13px] leading-relaxed text-[#8E0F2C]">
+        <strong>Please fix the {{ form.errors|length }} errors below.</strong> Your account hasn’t been created yet.
+        {% for error in form.non_field_errors %}
+          <p class="mt-1">{{ error }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="post" action="" class="flex flex-col gap-5" novalidate
+            x-data="{ loading: false, show: false, p1: '', p2: '',
+                      get strength() { let s = 0; if (this.p1.length >= 8) s++; if (/[a-z]/.test(this.p1) && /[A-Z]/.test(this.p1)) s++; if (/\d/.test(this.p1)) s++; if (/[^A-Za-z0-9]/.test(this.p1)) s++; return s; } }"
+            @submit="loading = true"
+            @htmx:after-request="loading = false">
+        {% csrf_token %}
+
+        <!-- Row 1: First name + Last name -->
+        <div class="grid grid-cols-2 items-start gap-4">
+          <!-- First name -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_first_name" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">First name</label>
+            <input
+              type="text"
+              id="id_first_name"
+              name="first_name"
+              placeholder="Ada"
+              value="{{ form.first_name.value|default_if_none:'' }}"
+              autocomplete="given-name"
+              class="w-full rounded-sm border {% if form.first_name.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            {% if form.first_name.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.first_name.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Last name -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_last_name" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Last name</label>
+            <input
+              type="text"
+              id="id_last_name"
+              name="last_name"
+              placeholder="Lovelace"
+              value="{{ form.last_name.value|default_if_none:'' }}"
+              autocomplete="family-name"
+              class="w-full rounded-sm border {% if form.last_name.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            {% if form.last_name.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.last_name.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Row 2: Email + Username -->
+        <div class="grid grid-cols-2 items-start gap-4">
+          <!-- Email -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_email" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Email</label>
+            <input
+              type="email"
+              id="id_email"
+              name="email"
+              placeholder="you@example.com"
+              value="{{ form.email.value|default_if_none:'' }}"
+              autocomplete="email"
+              class="w-full rounded-sm border {% if form.email.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            {% if form.email.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.email.errors.0 }}</p>
+            {% endif %}
+            <p class="text-xs text-[#6B6F73]">We’ll never share your email.</p>
+          </div>
+
+          <!-- Username -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_username" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Username</label>
+            <input
+              type="text"
+              id="id_username"
+              name="username"
+              placeholder="Choose a username"
+              value="{{ form.username.value|default_if_none:'' }}"
+              autocomplete="username"
+              class="w-full rounded-sm border {% if form.username.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            {% if form.username.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.username.errors.0 }}</p>
+            {% endif %}
+            <p class="text-xs text-[#6B6F73]">Shown on your posts.</p>
+          </div>
+        </div>
+
+        <!-- Row 3: Password + Confirm password -->
+        <div class="grid grid-cols-2 items-start gap-4">
+          <!-- Password -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_password1" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Password</label>
+            <div class="relative">
+              <input
+                :type="show ? 'text' : 'password'"
+                type="password"
+                id="id_password1"
+                name="password1"
+                x-model="p1"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                class="w-full rounded-sm border {% if form.password1.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] py-3 pl-3.5 pr-11 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+              />
+              <button type="button" @click="show = !show" :aria-label="show ? 'Hide password' : 'Show password'" :aria-pressed="show.toString()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6F73] transition-colors hover:text-[#0E4B4B]">
+              <svg x-show="!show" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg x-show="show" x-cloak class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+            </button>
+            </div>
+            <div class="flex gap-1" x-show="p1" x-cloak aria-hidden="true">
+              <template x-for="n in 4" :key="n">
+                <span class="h-1 flex-1 rounded-full transition-colors duration-300"
+                      :class="strength >= n ? (strength <= 1 ? 'bg-[#C4103A]' : strength <= 2 ? 'bg-[#D97706]' : 'bg-[#134E4A]') : 'bg-[#E1D3C5]'"></span>
+              </template>
+            </div>
+            {% if form.password1.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.password1.errors.0 }}</p>
+            {% endif %}
+            <p class="text-xs text-[#6B6F73]">At least 8 characters.</p>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="form-fields flex flex-col gap-2">
+            <label for="id_password2" class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0E4B4B]">Confirm password</label>
+            <input
+              type="password"
+              id="id_password2"
+              name="password2"
+              x-model="p2"
+              :type="show ? 'text' : 'password'"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
+              class="w-full rounded-sm border {% if form.password2.errors %}border-[#C4103A]{% else %}border-[#E1D3C5]{% endif %} bg-[#FFFDF9] px-3.5 py-3 text-sm text-[#292524] placeholder:text-[#6B6F73] focus:border-[#0E4B4B] focus:outline-none"
+            />
+            {% if form.password2.errors %}
+              <p class="text-xs font-semibold text-[#C4103A]">{{ form.password2.errors.0 }}</p>
+            {% endif %}
+            <p x-show="p2 && p1 !== p2" x-cloak class="text-xs font-semibold text-[#C4103A]">Passwords don’t match yet.</p>
+            <p x-show="p2 && p1 === p2" x-cloak class="text-xs font-semibold text-[#134E4A]">Passwords match.</p>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          :disabled="loading"
+          :class="loading && 'cursor-wait opacity-80'"
+          class="form-button mt-1.5 inline-flex min-h-[52px] w-full items-center justify-center gap-3 bg-[#0E4B4B] px-8 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-[#0B3B3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E4B4B]"
+        >
+          <span x-text="loading ? 'Creating account…' : 'Create account'">Create account</span>
+          <svg x-show="loading" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg x-show="!loading" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+        </button>
+
+        <p class="text-center text-sm text-[#55595D]">
+          Already have an account?
+          <a href="{% url 'account:login' %}" class="font-bold text-[#0E4B4B]">Sign in</a>
+        </p>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+{% endblock %}

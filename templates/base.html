@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DBLOG | Stories That Matter{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <link href="/static/css/output.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap"
+          rel="stylesheet">
+
+    {% include 'includes/animations.html' %}
+    {% include 'includes/scripts.html' %}
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body class="bg-[#FDF2E9] font-['Manrope'] text-[#292524] antialiased">
+<!-- 
+    {# hx-boost: every same-site link/form becomes an HTMX request that swaps only <body>.
+       hx-headers sits on this wrapper (not <body>) so the CSRF token is refreshed on every swap
+       (Django rotates it on login). #} -->
+    <div id="app"
+         hx-boost="true"
+         hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+         hx-indicator="#page-progress">
+
+        <div id="page-progress" aria-hidden="true"></div>
+
+        <!-- Navbar -->
+        <div class="navbar-enter sticky top-0 z-50 bg-[#F0E6D8] border-b border-[#D6D3D1]">
+            {% include 'includes/navbar.html' %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="page-enter">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-enter">
+            {% include 'includes/footer.html' %}
+        </div>
+
+        {% include 'includes/messages.html' %}
+    </div>
+
+    {% load django_htmx %}
+    {% django_htmx_script %}
+</body>
+</html>

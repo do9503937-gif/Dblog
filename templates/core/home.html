@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ============================= -->
+<!-- 2. MAIN CONTENT               -->
+<!-- ============================= -->
+
+<main class="mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:px-12 lg:py-20">
+
+
+    <!-- ============================= -->
+    <!-- 3. FEATURED POST              -->
+    <!-- ============================= -->
+
+    {% if featured_post %}
+    <section class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+
+        <!-- Featured post text -->
+        <div>
+
+            <p class="mb-6 flex items-center gap-4 text-sm font-extrabold uppercase tracking-[0.15em] text-[#E11D48]">
+
+                <span class="h-0.5 w-9 bg-[#E11D48]"></span>
+
+                Featured post
+
+            </p>
+
+            <h1 class="max-w-xl font-['Playfair_Display'] text-4xl font-black leading-tight text-[#134E4A] sm:text-5xl lg:text-6xl">
+
+                {{ featured_post.title }}
+
+            </h1>
+
+            <p class="mt-6 max-w-lg text-base leading-8 text-[#78716C] sm:text-lg">
+
+                {{ featured_post.description|truncatewords:35 }}
+
+            </p>
+
+            <a href="{% url 'blog:post_detail' featured_post.pk %}"
+               class="mt-7 inline-flex min-h-11 items-center gap-3 bg-[#134E4A] px-7 py-3 font-bold text-white transition-colors hover:bg-[#0F3D3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#134E4A]">
+
+                Read more
+
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- Featured image -->
+        <div class="h-64 overflow-hidden bg-[#F0E6D8] sm:h-80 lg:h-96">
+
+            {% if featured_post.image %}
+                <img
+                    src="{{ featured_post.image.url }}"
+                    alt="{{ featured_post.title }}"
+                    class="h-full w-full object-cover"
+                >
+            {% else %}
+                <div class="flex h-full w-full items-center justify-center text-sm text-[#78716C]">
+                    No image available
+                </div>
+            {% endif %}
+
+        </div>
+
+    </section>
+    {% endif %}
+
+
+    <!-- ============================= -->
+    <!-- 4. LATEST POSTS               -->
+    <!-- ============================= -->
+
+<section class="mt-20 sm:mt-24 ">
+
+    <!-- Section heading -->
+    <div class="mb-8 flex items-center justify-between gap-4">
+
+        <h2 class="flex items-center gap-4 text-sm font-extrabold uppercase tracking-[0.15em] text-[#E11D48]">
+            <span class="h-0.5 w-9 bg-[#E11D48]"></span>
+            Latest posts
+        </h2>
+
+        <a href="/blog/"
+           class="text-sm font-semibold text-[#134E4A] transition-colors hover:text-[#E11D48]">
+            View all posts →
+        </a>
+
+    </div>
+
+
+    <!-- Three-column grid -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 stagger-children">
+
+        {% for post in posts %}
+
+        <!-- Post card -->
+        <article class="flex h-full flex-col overflow-hidden border border-[#E7DED2] card-enter">
+
+            <!-- Image -->
+            <div class="h-48 w-full shrink-0 overflow-hidden bg-[#F0E6D8]">
+
+                {% if post.image %}
+                    <img
+                        src="{{ post.image.url }}"
+                        alt="{{ post.title }}"
+                        class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <div class="flex h-full items-center justify-center text-sm text-[#78716C]">
+                        No image available
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Card content -->
+            <div class="flex flex-1 flex-col p-5">
+
+                <!-- Category -->
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#E11D48]">
+                    {{ post.category.name|default:"Uncategorized" }}
+                </p>
+
+                <!-- Title -->
+                <h3 class="mt-3 font-['Playfair_Display'] text-2xl font-bold leading-tight text-[#134E4A]">
+                    {{ post.title }}
+                </h3>
+
+                <!-- Description -->
+                <p class="mt-3 text-sm leading-6 text-[#78716C]">
+                    {{ post.description|truncatewords:20 }}
+                </p>
+
+                <!-- Read more -->
+                <div class="mt-auto pt-6">
+
+                    <a href="{% url 'blog:post_detail' post.pk %}"
+                       class="inline-flex items-center gap-2 text-sm font-bold text-[#134E4A] transition-colors hover:text-[#E11D48]">
+                        Read article →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <p class="col-span-full py-10 text-center text-sm text-[#78716C]">
+            No posts available yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- ============================= -->
+    <!-- 5. WRITING CALL TO ACTION     -->
+    <!-- ============================= -->
+
+    <section class="mt-16 border border-[#E7DED2] border-l-4 border-l-[#E11D48] p-6 sm:mt-20 sm:p-8">
+
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+
+            <div>
+
+                <h2 class="font-['Playfair_Display'] text-2xl font-bold italic leading-snug text-[#134E4A] sm:text-3xl">
+
+                    Better stories. A brighter perspective.
+
+                </h2>
+
+                <p class="mt-3 text-sm leading-6 text-[#78716C] sm:text-base">
+
+                    Join a community of curious minds, thoughtful writers, and everyday storytellers.
+
+                </p>
+
+            </div>
+
+            <a href="/blog/create/"
+               class="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#134E4A] px-6 py-3 font-bold text-white transition-colors hover:bg-[#0F3D3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#134E4A]">
+
+                Start writing →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+{% endblock %}

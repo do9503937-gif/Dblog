@@ -1,0 +1,200 @@
+<header class="">
+
+    <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-2 px-6 py-4 md:py-5 lg:px-12"
+         x-data="{ menu: false }"
+         @keydown.escape.window="menu = false"
+         @click.outside="menu = false">
+
+        <!-- Logo -->
+        <a href="/" class="order-1 font-['Playfair_Display',serif] text-3xl font-black tracking-tight text-[#134E4A]">
+            DBLOG<span class="text-[#E11D48]">.</span>
+        </a>
+
+        <!-- Page links: desktop only (phones use the menu button + side drawer) -->
+        {% with active="border-[#E11D48]" idle="border-transparent hover:text-[#E11D48]" %}
+
+        <div class="order-3 hidden items-center gap-8 text-sm font-semibold text-[#134E4A] md:order-2 md:ml-auto md:mr-10 md:flex [&>a]:relative [&>a]:border-b-2 [&>a]:border-transparent [&>a]:pb-1">
+
+            <!-- Home -->
+            <a href="{% url 'core:home' %}"
+            {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %}
+            class="group transition-colors duration-300 {% if request.resolver_match.view_name == 'core:home' %}text-[#E11D48]{% else %}hover:text-[#134E4A]{% endif %}">
+
+                Home
+
+                <span class="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[#E11D48] transition-transform duration-300 ease-out  {% if request.resolver_match.view_name == 'core:home' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}">
+                </span>
+            </a>
+
+            <!-- About -->
+            <a href="{% url 'core:about' %}"
+            {% if request.resolver_match.view_name == 'core:about' %}aria-current="page"{% endif %}
+            class="group transition-colors duration-300 {% if request.resolver_match.view_name == 'core:about' %}text-[#E11D48]{% else %}hover:text-[#134E4A]{% endif %}">
+
+                About
+
+                <span class="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[#E11D48] transition-transform duration-300 ease-out {% if request.resolver_match.view_name == 'core:about' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}">
+                </span>
+            </a>
+
+            <!-- Blog -->
+            <a href="{% url 'blog:posts' %}"
+            {% if request.resolver_match.app_name == 'blog' %}aria-current="page"{% endif %}
+            class="group transition-colors duration-300 {% if request.resolver_match.app_name == 'blog' %}text-[#E11D48]{% else %}hover:text-[#134E4A]{% endif %}">
+
+                Blog
+
+                <span class="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[#E11D48] transition-transform duration-300 ease-out {% if request.resolver_match.app_name == 'blog' %}scale-x-100{% else %}scale-x-0 group-hover:scale-x-100{% endif %}">
+                </span>
+            </a>
+
+        </div>
+
+        {% endwith %}
+
+        <!-- Actions -->
+        <div class="order-2 flex items-center gap-5 md:order-3">
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'blog:create' %}" aria-label="Write a post"
+               class="inline-flex items-center gap-2 rounded-sm bg-[#134E4A] px-4 py-[11px] text-sm font-semibold text-white transition-colors hover:bg-[#0F3D3A] sm:px-[18px]">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                <span class="hidden sm:inline">Write a post</span>
+            </a>
+
+            <!-- Account menu (Alpine): click to toggle, click outside / Esc to close -->
+            <div class="relative"
+                 x-data="{ open: false }"
+                 @keydown.escape.window="open = false"
+                 @click.outside="open = false">
+                <button type="button"
+                        @click="open = !open"
+                        :aria-expanded="open.toString()"
+                        aria-haspopup="menu"
+                        aria-label="Account menu"
+                        class="flex cursor-pointer items-center gap-1.5 text-[#134E4A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#134E4A]">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F6E6D8] font-['Playfair_Display',serif] text-lg font-bold text-[#E11D48] ring-2 ring-[#134E4A] ring-offset-2 ring-offset-[#FDF2E9]">{{ user.username|slice:":1"|upper }}</span>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+
+                <div x-show="open" x-cloak
+                     x-transition:enter="transition ease-out duration-150"
+                     x-transition:enter-start="opacity-0 -translate-y-1 scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                     x-transition:leave="transition ease-in duration-100"
+                     x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                     x-transition:leave-end="opacity-0 -translate-y-1 scale-95"
+                     role="menu"
+                     class="absolute right-0 top-14 z-10 w-[250px] origin-top-right rounded-sm border border-[#E7D9CB] bg-[#FFF9F3] shadow-[0_8px_24px_rgba(41,37,36,0.08)]">
+
+                    <!-- Who is signed in -->
+                    <div class="flex items-center gap-3 border-b border-[#EADFD3] px-5 py-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6E6D8] font-['Playfair_Display',serif] text-lg font-bold text-[#E11D48]">{{ user.username|slice:":1"|upper }}</div>
+                        <div class="min-w-0">
+                            <div class="truncate text-sm font-bold text-[#134E4A]">{{ user.username }}</div>
+                            <div class="truncate text-[13px] text-[#55595D]">{{ user.email }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="py-2">
+                        <a href="{% if request.user.profile.pk %}{% url 'account:profile' request.user.profile.pk %}{% endif %}" class="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-[#292524] hover:bg-[#F6E6D8]/60">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                            Profile
+                        </a>
+                        <a href="{% url 'account:my_post' user.profile.pk %}" class="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-[#292524] hover:bg-[#F6E6D8]/60">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="16" y2="17" /></svg>
+                            My posts
+                        </a>
+                        <a href="{% url 'account:edit_profile' %}" class="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-[#292524] hover:bg-[#F6E6D8]/60">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+                            Edit profile
+                        </a>
+                    </div>
+
+                    <!-- Sign out: logging out must be a POST request -->
+                    <div class="border-t border-[#EADFD3] py-2">
+                        <form method="post" action="{% url 'account:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="flex w-full items-center gap-3 px-5 py-2.5 text-left text-sm font-medium text-[#BE123C] hover:bg-[#FFF1F2]">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+                                Sign out
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            {% else %}
+
+            <a href="{% url 'account:login' %}" class="hidden text-sm font-semibold text-[#134E4A] transition-colors hover:text-[#E11D48] sm:inline">Sign in</a>
+            <a href="{% url 'account:register' %}" class="hidden rounded-sm bg-[#134E4A] px-5 py-[11px] text-sm font-semibold text-white transition-colors hover:bg-[#0F3D3A] sm:inline-block">Create account</a>
+
+            {% endif %}
+
+            <!-- Menu button (phones only): hamburger when closed, X when open. Sits above the drawer. -->
+            <button type="button"
+                    class="relative z-[70] inline-flex h-10 w-10 items-center justify-center rounded-sm text-[#134E4A] transition-colors hover:bg-[#F6E6D8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#134E4A] md:hidden"
+                    @click="menu = !menu"
+                    :aria-expanded="menu.toString()"
+                    :aria-label="menu ? 'Close navigation menu' : 'Open navigation menu'"
+                    aria-controls="mobile-menu">
+                <svg x-show="!menu" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+                <svg x-show="menu" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+            </button>
+
+        </div>
+
+        <!-- Side drawer (phones only): slides in from the right over a dimmed page -->
+        <div 
+        x-cloak class="fixed inset-0 z-[60] md:hidden"
+        style="pointer-events:none"
+        :style="menu ? 'pointer-events:auto' : 'pointer-events:none'"
+        >
+
+            <!-- Dimmed backdrop: tap to close -->
+            <div class="absolute inset-0 bg-[#292524]/40"
+                style="opacity:0;transition:opacity .2s ease-out"
+                :style="menu ? 'opacity:1;transition:opacity .2s ease-out' : 'opacity:0;transition:opacity .2s ease-out'"
+                @click="menu = false" aria-hidden="true"></div>
+
+            <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu"
+                class="absolute inset-y-0 right-0 flex w-[75%] max-w-xs flex-col border-l border-[#E7D9CB] bg-[#FFF9F3]"
+                style="transform:translateX(100%);transition:transform .3s ease-out"
+                :style="menu ? 'transform:translateX(0);transition:transform .3s ease-out' : 'transform:translateX(100%);transition:transform .3s ease-out'">
+
+                <div class="flex h-[72px] items-center border-b border-[#EADFD3] px-5">
+                    <span class="font-['Playfair_Display',serif] text-xl font-black text-[#134E4A]">DBLOG<span class="text-[#E11D48]">.</span></span>
+                </div>
+
+                <div class="flex flex-col py-2">
+
+                    <a href="{% url 'core:home' %}"
+                       {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %}
+                       class="border-l-2 px-5 py-3.5 text-base font-semibold transition-colors {% if request.resolver_match.view_name == 'core:home' %}border-[#E11D48] bg-[#F6E6D8]/50 text-[#E11D48]{% else %}border-transparent text-[#134E4A] hover:bg-[#F6E6D8]/50{% endif %}">Home</a>
+
+                    <a href="{% url 'core:about' %}"
+                       {% if request.resolver_match.view_name == 'core:about' %}aria-current="page"{% endif %}
+                       class="border-l-2 px-5 py-3.5 text-base font-semibold transition-colors {% if request.resolver_match.view_name == 'core:about' %}border-[#E11D48] bg-[#F6E6D8]/50 text-[#E11D48]{% else %}border-transparent text-[#134E4A] hover:bg-[#F6E6D8]/50{% endif %}">About</a>
+
+                    <a href="{% url 'blog:posts' %}"
+                       {% if request.resolver_match.app_name == 'blog' %}aria-current="page"{% endif %}
+                       class="border-l-2 px-5 py-3.5 text-base font-semibold transition-colors {% if request.resolver_match.app_name == 'blog' %}border-[#E11D48] bg-[#F6E6D8]/50 text-[#E11D48]{% else %}border-transparent text-[#134E4A] hover:bg-[#F6E6D8]/50{% endif %}">Blog</a>
+
+                </div>
+
+                {% if not user.is_authenticated %}
+                <div class="mt-auto flex items-center gap-3 border-t border-[#EADFD3] px-5 py-4 sm:hidden">
+                    <a href="{% url 'account:login' %}" class="text-sm font-semibold text-[#134E4A] hover:text-[#E11D48]">Sign in</a>
+                    <a href="{% url 'account:register' %}" class="rounded-sm bg-[#134E4A] px-5 py-[11px] text-sm font-semibold text-white hover:bg-[#0F3D3A]">Create account</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </nav>
+
+</header>
